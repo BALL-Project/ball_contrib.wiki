@@ -14,16 +14,16 @@ These repositories are forks of the upstream repositories, supplemented with pat
   The upstream boost repository contains a huge number of submodules (each boost lib is its own submodule, in fact, and there are further submodules for tools). This not only severely complicates maintenance for us, but also leads to clones being very slow. In our fork, we thus convert each sub_module_ to a sub_tree_ by running the following script in the boost repository:
 
 
-    git submodule foreach '\
-	echo converting $name;
-	url=$(git remote -v |head -1 |cut -f2 |cut -d\  -f1);
-	cd $toplevel;
-	git rm -r $path;
-	git commit -m "BALL-Contrib: removed $name to convert to subtree";
-	git remote remove $name;
-	git remote add -f $name $url;
-	git subtree add --prefix=$path/ $name $sha1 --squash
-	'
+    ```git submodule foreach '\
+	   echo converting $name;
+	   url=$(git remote -v |head -1 |cut -f2 |cut -d\  -f1);
+	   cd $toplevel;
+	   git rm -r $path;
+	   git commit -m "BALL-Contrib: removed $name to convert to subtree";
+	   git remote remove $name;
+	   git remote add -f $name $url;
+	   git subtree add --prefix=$path/ $name $sha1 --squash
+	   '```
 
  Updating our fork to new versions of boost can be done either by updating the main repository and then each of the subtrees using
 
