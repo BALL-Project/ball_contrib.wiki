@@ -15,21 +15,21 @@ These repositories are forks of the upstream repositories, supplemented with pat
 
 
     git submodule foreach '\
-        echo converting $name;
-        url=$(git remote -v |head -1 |cut -f2 |cut -d\  -f1);
-        git submodule deinit $path;
-        git rm -r --cached $path;
-        rm -rf $path;
-        git remote add $name $url
-        git subtree add --prefix=$path/ $name $sha1 --squash
-    '
-    git rm .gitmodules
+	echo converting $name;
+	url=$(git remote -v |head -1 |cut -f2 |cut -d\  -f1);
+	cd $toplevel;
+	git rm -r $path;
+	git commit -m "BALL-Contrib: removed $name to convert to subtree";
+	git remote remove $name;
+	git remote add -f $name $url;
+	git subtree add --prefix=$path/ $name $sha1 --squash
+	'
 
-Updating our fork to new versions of boost can be done either by updating the main repository and then each of the subtrees using
+ Updating our fork to new versions of boost can be done either by updating the main repository and then each of the subtrees using
 
     git subtree pull --prefix libs/NAME_OF_LIB https://github.com/boostorg/NAME_OF_LIB.git HASH_OR_BRANCH --squash
 
-where NAME_OF_LIB is the name of the library to update and HASH_OR_BRANCH is the git revision to update to (this can be taken from the state of the git submodule in the upstream repository). However, it is probably much simpler (in particular, if new libs are added to boost) to just run the script again on an updated copy of the upstream repository.
+ where NAME_OF_LIB is the name of the library to update and HASH_OR_BRANCH is the git revision to update to (this  can be taken from the state of the git submodule in the upstream repository). However, it is probably much simpler (in particular, if new libs are added to boost) to just run the script again on an updated copy of the upstream repository.
 
 * eigen3: a fork of https://bitbucket.org/eigen/eigen
   This one is straightforward. The only thing to keep in mind is that upstream is a mercurial repository. To update, make sure you have git-remote-hg installed (may be provided by your git installation), clone github.com/ball-contrib/eigen3, add upstream as remote and update our repository accordingly (git add remote upstream hg::https://bitbucket.org/eigen/eigen; git fetch upstream; git rebase upstream/master; git push)
